@@ -5,12 +5,13 @@ import { ArchImage } from '../components/ArchImage';
 import { api } from '../services/api';
 import { Project } from '../types';
 import { formatSqFt } from '../utils/format';
+import { publicProjects } from '../data/publicData';
 
 const CATEGORIES = ['All', 'Residential', 'Commercial', 'Renovation', 'Interior'] as const;
 const STATUSES = ['All', 'Completed', 'Ongoing'] as const;
 
 export function ProjectsPage() {
-  const [projects, setProjects] = useState<Project[]>([]);
+  const [projects, setProjects] = useState<Project[]>(publicProjects as Project[]);
   const [category, setCategory] = useState('All');
   const [status, setStatus] = useState('All');
   const [search, setSearch] = useState('');
@@ -27,6 +28,16 @@ export function ProjectsPage() {
       .then((res) => {
         setProjects(res.data.projects as Project[]);
         setTotalPages(res.data.pagination?.totalPages || 1);
+      })
+      .catch(() => {
+        const q = search.trim().toLowerCase();
+        const local = (publicProjects as Project[]).filter((project) =>
+          (category === 'All' || project.category === category) &&
+          (status === 'All' || project.status === status) &&
+          (!q || project.title.toLowerCase().includes(q) || project.location.toLowerCase().includes(q))
+        );
+        setProjects(local.slice((page - 1) * 6, page * 6));
+        setTotalPages(Math.max(1, Math.ceil(local.length / 6)));
       })
       .finally(() => setLoading(false));
   }, [category, status, search, page]);

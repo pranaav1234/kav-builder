@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { api, setAuthToken } from '../services/api';
 import { SiteContent, SystemStatus, User } from '../types';
+import { publicSiteContent } from '../data/publicData';
 
 interface AuthContextValue {
   user: User | null;
@@ -18,7 +19,7 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [siteContent, setSiteContent] = useState<SiteContent | null>(null);
+  const [siteContent, setSiteContent] = useState<SiteContent | null>(publicSiteContent);
   const [systemStatus, setSystemStatus] = useState<SystemStatus | null>(null);
 
   const refreshContent = useCallback(async () => {

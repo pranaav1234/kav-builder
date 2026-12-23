@@ -4,12 +4,13 @@ import { ArrowRight, Check, Search, X } from 'lucide-react';
 import { ArchImage } from '../components/ArchImage';
 import { api } from '../services/api';
 import { Service } from '../types';
+import { publicServices } from '../data/publicData';
 
 const CATEGORIES = ['All', 'Construction', 'Renovation', 'Interiors', 'Maintenance & Repair'] as const;
 
 export function ServicesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [services, setServices] = useState<Service[]>([]);
+  const [services, setServices] = useState<Service[]>(publicServices as Service[]);
   const [category, setCategory] = useState<string>('All');
   const [query, setQuery] = useState('');
   const [activeService, setActiveService] = useState<Service | null>(null);
@@ -27,6 +28,7 @@ export function ServicesPage() {
           if (found) setActiveService(found);
         }
       })
+      .catch(() => setServices(publicServices as Service[]))
       .finally(() => setLoading(false));
   }, [searchParams]);
 

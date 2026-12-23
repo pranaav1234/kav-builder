@@ -11,6 +11,12 @@ interface ArchImageProps {
 export function ArchImage({ src, alt, className = '', fallbackLabel }: ArchImageProps) {
   const [failed, setFailed] = useState(false);
 
+  // Convert root-relative source asset paths to Vite's deployment base path.
+  // Works both locally (/) and on GitHub Pages (/kav-builder/).
+  const resolvedSrc = src.startsWith('/src/assets/')
+    ? `${import.meta.env.BASE_URL}${src.slice(1)}`
+    : src;
+
   if (!src || failed) {
     return (
       <div
@@ -26,7 +32,7 @@ export function ArchImage({ src, alt, className = '', fallbackLabel }: ArchImage
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       loading="lazy"

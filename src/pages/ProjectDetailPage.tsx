@@ -5,6 +5,7 @@ import { ArchImage } from '../components/ArchImage';
 import { api } from '../services/api';
 import { Project } from '../types';
 import { formatSqFt } from '../utils/format';
+import { publicProjects } from '../data/publicData';
 
 export function ProjectDetailPage() {
   const { slug } = useParams();
@@ -18,7 +19,7 @@ export function ProjectDetailPage() {
     api
       .get(`/public/projects/${slug}`)
       .then((res) => setProject(res.data.project as Project))
-      .catch(() => setProject(null))
+      .catch(() => setProject((publicProjects as Project[]).find((item) => item.slug === slug) || null))
       .finally(() => setLoading(false));
   }, [slug]);
 

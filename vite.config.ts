@@ -28,6 +28,12 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          // GitHub Pages serves 404.html for deep links; duplicate the SPA entry
+          // so React Router can resolve /services, /projects, and detail routes.
+          const indexFile = path.resolve(distDir, 'index.html');
+          if (fs.existsSync(indexFile)) {
+            fs.copyFileSync(indexFile, path.resolve(distDir, '404.html'));
+          }
         },
       },
     ],

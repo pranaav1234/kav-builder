@@ -8,7 +8,7 @@ const ephemeralJwtSecret = crypto.randomBytes(32).toString('hex');
 const ephemeralOtpPepper = crypto.randomBytes(32).toString('hex');
 
 export const env = {
-  port: Number(process.env.DEFAULT_APP_PORT || 3000),
+  port: Number(process.env.PORT || process.env.DEFAULT_APP_PORT || 3000),
   nodeEnv: process.env.NODE_ENV || 'development',
   appUrl: process.env.APP_URL || 'http://localhost:3000',
   mongodbUri: process.env.MONGODB_URI?.trim() || '',

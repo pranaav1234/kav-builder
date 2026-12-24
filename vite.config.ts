@@ -7,7 +7,7 @@ import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/kav-builder/',
+    base: process.env.VITE_BASE_PATH || '/kav-builder/',
 
     plugins: [
       react(),

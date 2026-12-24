@@ -7,6 +7,17 @@ dotenv.config();
 const ephemeralJwtSecret = crypto.randomBytes(32).toString('hex');
 const ephemeralOtpPepper = crypto.randomBytes(32).toString('hex');
 
+export function validateProductionConfig(): void {
+  if (process.env.NODE_ENV !== 'production') return;
+  const missing = ['MONGODB_URI', 'JWT_SECRET', 'OTP_PEPPER'].filter((key) => !process.env[key]?.trim());
+  if (missing.length) {
+    throw new Error(`Missing required production environment variables: ${missing.join(', ')}`);
+  }
+  if ((process.env.JWT_SECRET || '').trim().length < 32 || (process.env.OTP_PEPPER || '').trim().length < 32) {
+    throw new Error('JWT_SECRET and OTP_PEPPER must each be at least 32 characters in production.');
+  }
+}
+
 export const env = {
   port: Number(process.env.PORT || process.env.DEFAULT_APP_PORT || 3000),
   nodeEnv: process.env.NODE_ENV || 'development',

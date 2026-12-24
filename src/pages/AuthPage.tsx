@@ -717,22 +717,6 @@ export function AuthPage({
         )}
       </div>
 
-      {/* First-run Admin Setup Link (only displayed before an admin is claimed) */}
-      {systemStatus && !systemStatus.adminConfigured && mode !== 'claim_admin' && (
-        <div className="mt-6 rounded-lg border border-[#E4DFD8] bg-[#FFFFFF] p-4 text-center">
-          <p className="text-xs text-[#5A544C]">Setting up this platform for the first time?</p>
-          <button
-            type="button"
-            onClick={() => {
-              setMode('claim_admin');
-              setNotice(null);
-            }}
-            className="mt-1.5 text-xs font-semibold text-[#B85C38] hover:underline"
-          >
-            Claim the Administrator Account
-          </button>
-        </div>
-      )}
       </div>
     </div>
   );
